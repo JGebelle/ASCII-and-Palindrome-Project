@@ -1,0 +1,75 @@
+//Josh Gebelle
+/*This program prompts the user to start the program or exit. If the user selects to start the program
+they are prompted to enter a string, once this is entered the program calls the stringFunction to
+get the ASCII value of each character in the string and add these values to a total, which is then
+output to the user. Additionally the string is reversed and output to the user, Finally the string is
+checked if it is a palindrome, if it is one then a message is output to the user that is in fact a palindrome.*/
+
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        //bool to check if the user wants to run the program
+        bool goAgain = true;
+
+        while (goAgain)
+        {
+            Console.WriteLine("\nTo start program enter 1.");
+            Console.WriteLine("To exit program enter 2.");
+
+            string input = Console.ReadLine();
+
+            //if user wants to run the program
+            if (input == "1")
+            {
+                Console.WriteLine("Enter a string.");
+                string userVar = Console.ReadLine();
+                //call the function
+                stringFunction(userVar);
+            }
+
+            //if user wants to exit
+            else if (input == "2")
+            {
+                goAgain = false;
+            }
+
+            //error detection
+            else
+            {
+                Console.WriteLine("Invalid input, please enter a valid choice.");
+            }
+        }
+    }
+
+    //main function of program
+    static void stringFunction(string s)
+    {
+        int total = 0;
+
+        //get total of ASCII values and print to output
+        for (int i = 0; i < s.Length; i++)
+        {
+            total = total + s[i];
+        }
+        Console.WriteLine("ASCII Total: " + total);
+
+        //the string is reversed and saved to a variable, while also being printed to output
+        char[] sArray = s.ToCharArray();
+        Array.Reverse(sArray);
+        string revS = new string(sArray);
+        Console.WriteLine("Reverse String: " +  revS);
+
+        //the string and reverse string are changed to lowercase and compared to see
+        //if they are the same, if they are a message is printed to output
+        string lowerS = s.ToLower();
+        string lowerRevS = revS.ToLower();  
+        if (lowerS == lowerRevS)
+        {
+            Console.WriteLine("The string is a palindrome.");
+        } 
+      
+    }
+}
